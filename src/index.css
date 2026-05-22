@@ -16,6 +16,16 @@
     overflow-x: clip;
   }
 
+  /* Offset for sticky header when scrolling to anchors */
+  #education,
+  #skills,
+  #projects,
+  #journey,
+  #credentials,
+  #contact {
+    scroll-margin-top: 80px;
+  }
+
   ::selection {
     @apply bg-accent/20 text-fg-primary;
   }
