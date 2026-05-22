@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base Reset ─── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-bg-deep text-fg-primary font-sans;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    @apply bg-accent/20 text-fg-primary;
+  }
+}
+
+/* ─── Component Utilities ─── */
+@layer components {
+  /* Glass panel — the core surface primitive */
+  .glass {
+    @apply bg-bg-card/60 backdrop-blur-xl rounded-panel;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .glass:hover {
+    border-color: rgba(255, 255, 255, 0.10);
+  }
+
+  /* Stronger glass for hero elements */
+  .glass-strong {
+    @apply bg-bg-card/75 backdrop-blur-2xl rounded-panel;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* Section label — monospace uppercase micro-label */
+  .section-label {
+    @apply font-mono text-[11px] tracking-[0.15em] text-accent uppercase font-semibold;
+  }
+
+  /* Section heading */
+  .section-heading {
+    @apply font-display text-section-sm md:text-section text-fg-primary;
+  }
+
+  /* Tag pill — for tech stack badges */
+  .tag {
+    @apply font-mono text-[11px] px-2.5 py-1 rounded-md bg-white/[0.04] text-fg-secondary;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .tag:hover {
+    @apply text-fg-primary;
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+
+  /* Accent tag — indigo variant */
+  .tag-accent {
+    @apply font-mono text-[11px] px-2.5 py-1 rounded-md bg-accent/10 border border-accent/20 text-accent;
+  }
+}
+
+/* ─── Custom Utilities ─── */
+@layer utilities {
+  /* Subtle engineering grid background */
+  .tech-grid {
+    background-image:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(94, 106, 210, 0.07) 0%, transparent 60%),
+      linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+    background-size: 100% 100%, 48px 48px, 48px 48px;
+  }
+
+  /* Gradient text — hero headline treatment */
+  .text-gradient {
+    @apply text-transparent bg-clip-text;
+    background-image: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.7) 100%);
+  }
+
+  /* Glow radial for decorative elements */
+  .glow-radial {
+    background: radial-gradient(circle at center, rgba(94, 106, 210, 0.15) 0%, transparent 65%);
+  }
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(94, 106, 210, 0.25);
+}
+
+/* ─── Root reset ─── */
+#root {
+  width: 100%;
+  min-height: 100vh;
+}

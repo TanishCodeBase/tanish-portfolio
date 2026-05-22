@@ -1,0 +1,21 @@
+/* ─── Admin-Specific Styles ─── */
+/* Supplements index.css. Only admin dashboard additions — no portfolio overrides. */
+
+/* Mobile drawer slide-in animation */
+@keyframes slide-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in {
+  animation: slide-in 0.2s ease-out;
+}
+
+/* Admin form focus ring consistency */
+.admin-input:focus {
+  @apply border-accent/50 ring-1 ring-accent/20;
+}
